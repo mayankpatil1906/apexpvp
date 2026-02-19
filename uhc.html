@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UHC Rankings - ApexTiers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">⚔️</span>
+                <span class="logo-text">Apex<span class="accent">Tiers</span></span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Overall</a>
+                <a href="cpvp.html" class="nav-link">Cpvp</a>
+                <a href="uhc.html" class="nav-link active">UHC</a>
+                <a href="pot.html" class="nav-link">Pot</a>
+                <a href="nethpot.html" class="nav-link">Nethpot</a>
+                <a href="smp.html" class="nav-link">SMP</a>
+                <a href="sword.html" class="nav-link">Sword</a>
+                <a href="axe.html" class="nav-link">Axe</a>
+                <a href="mace.html" class="nav-link">Mace</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-primary">Join Discord</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>UHC Rankings</h1>
+                    <p class="subtitle">Top players in UHC PvP</p>
+                </div>
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search player..." class="search-input">
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Region</label>
+                    <select id="regionFilter" class="filter-select">
+                        <option value="global">Global</option>
+                        <option value="us">US East</option>
+                        <option value="eu">EU</option>
+                        <option value="asia">Asia</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Season</label>
+                    <select id="seasonFilter" class="filter-select">
+                        <option value="current">Season 1</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="rankings-container">
+                <div class="top-3" id="top3Container">
+                    <!-- Dynamic content loaded via JavaScript -->
+                </div>
+
+                <div class="rankings-table-container">
+                    <table class="rankings-table">
+                        <thead>
+                            <tr>
+                                <th class="col-rank">Rank</th>
+                                <th class="col-player">Player</th>
+                                <th class="col-tier">Tier</th>
+                                <th class="col-points">Points</th>
+                                <th class="col-wins">Wins</th>
+                                <th class="col-kdr">K/D</th>
+                                <th class="col-winrate">Win Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingsBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" id="prevPage">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+                <div class="page-numbers" id="pageNumbers">
+                    <button class="page-num active">1</button>
+                    <button class="page-num">2</button>
+                    <button class="page-num">3</button>
+                    <button class="page-num">4</button>
+                    <button class="page-num">5</button>
+                </div>
+                <button class="page-btn" id="nextPage">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 ApexTiers. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+                <button class="btn-clear-data" onclick="clearAllData()">Clear Data</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="uhc.js"></script>
+    <script>
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear ALL player data? This cannot be undone!')) {
+                window.db.clearAll();
+                window.db.save();
+                alert('All player data has been cleared!');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
+

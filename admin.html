@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - MC Tiers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="login-box">
+                <h2>Admin Login</h2>
+                <p class="login-subtitle">Enter credentials to access admin panel</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="adminUsername" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Secret Key</label>
+                        <input type="password" id="adminSecret" placeholder="Enter secret key" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    <p id="loginError" class="error-message"></p>
+                </form>
+                <a href="index.html" class="back-link">Back to Rankings</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <div class="logo">
+                    <span class="logo-icon">⚙️</span>
+                    <span class="logo-text">MC<span class="accent">Tiers</span> Admin</span>
+                </div>
+                <nav class="admin-nav">
+                    <a href="#" class="admin-nav-link active" data-section="dashboard">Dashboard</a>
+                    <a href="#" class="admin-nav-link" data-section="players">Manage Players</a>
+                    <a href="#" class="admin-nav-link" data-section="rankings">Manage Rankings</a>
+                    <a href="#" class="admin-nav-link" data-section="settings">Settings</a>
+                </nav>
+                <div class="admin-user">
+                    <span class="admin-username" id="currentUser">Admin</span>
+                    <button class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="container">
+                <section id="dashboard" class="admin-section active">
+                    <h1>Dashboard</h1>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <span class="stat-value">1,247</span>
+                                <span class="stat-label">Total Players</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎮</div>
+                            <div class="stat-info">
+                                <span class="stat-value">9</span>
+                                <span class="stat-label">Game Modes</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <span class="stat-value">15,420</span>
+                                <span class="stat-label">Total Matches</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-info">
+                                <span class="stat-value">Season 5</span>
+                                <span class="stat-label">Current Season</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Action</th>
+                                    <th>Admin</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <tr>
+                                    <td>2 min ago</td>
+                                    <td><span class="action-badge action-edit">Edit</span></td>
+                                    <td>Admin</td>
+                                    <td>Updated player NotchPlays points</td>
+                                </tr>
+                                <tr>
+                                    <td>15 min ago</td>
+                                    <td><span class="action-badge action-add">Add</span></td>
+                                    <td>Admin</td>
+                                    <td>Added new player TechnoGamer</td>
+                                </tr>
+                                <tr>
+                                    <td>1 hour ago</td>
+                                    <td><span class="action-badge action-delete">Delete</span></td>
+                                    <td>Admin</td>
+                                    <td>Removed player FakePlayer123</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="players" class="admin-section">
+                    <div class="section-header">
+                        <h1>Manage Players</h1>
+                        <div class="section-actions">
+                            <button class="btn btn-danger" id="removeAllPlayersBtn">Remove All Players</button>
+                            <button class="btn btn-primary" id="addPlayerBtn">+ Add Player</button>
+                        </div>
+                    </div>
+                    <div class="search-filters">
+                        <input type="text" id="playerSearch" placeholder="Search players..." class="search-input">
+                        <select id="tierFilter" class="filter-select">
+                            <option value="">All Tiers</option>
+                            <option value="S+">S+ Tier</option>
+                            <option value="S">S Tier</option>
+                            <option value="A">A Tier</option>
+                            <option value="B">B Tier</option>
+                            <option value="C">C Tier</option>
+                            <option value="D">D Tier</option>
+                        </select>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Tier</th>
+                                <th>Points</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="playersTableBody">
+                            <tr>
+                                <td>1</td>
+                                <td><div class="player-cell"><img src="https://api.mineatar.io/face/c07f8e7c9a2d4eb3a1f9c8d7b6e5a4d3" alt="Player" class="player-avatar-sm"><span>NotchPlays</span></div></td>
+                                <td><span class="tier-badge tier-splus">S+</span></td>
+                                <td>28,420</td>
+                                <td>Overall</td>
+                                <td><button class="btn-action btn-edit">✏️</button><button class="btn-action btn-delete">🗑️</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><div class="player-cell"><img src="https://api.mineatar.io/face/7ceafc5a1b614ff693e6b2c5b3e3c8e2" alt="Player" class="player-avatar-sm"><span>xFirePro</span></div></td>
+                                <td><span class="tier-badge tier-s">S</span></td>
+                                <td>24,850</td>
+                                <td>Overall</td>
+                                <td><button class="btn-action btn-edit">✏️</button><button class="btn-action btn-delete">🗑️</button></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><div class="player-cell"><img src="https://api.mineatar.io/face/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6" alt="Player" class="player-avatar-sm"><span>DreamHacker</span></div></td>
+                                <td><span class="tier-badge tier-s">S</span></td>
+                                <td>23,190</td>
+                                <td>Overall</td>
+                                <td><button class="btn-action btn-edit">✏️</button><button class="btn-action btn-delete">🗑️</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="rankings" class="admin-section">
+                    <h1>Manage Rankings</h1>
+                    <div class="category-cards">
+                        <div class="category-card"><h3>Overall</h3><p>1,247 players</p><button class="btn btn-outline btn-sm">Reset</button></div>
+                        <div class="category-card"><h3>Vanilla</h3><p>342 players</p><button class="btn btn-outline btn-sm">Reset</button></div>
+                        <div class="category-card"><h3>UHC</h3><p>289 players</p><button class="btn btn-outline btn-sm">Reset</button></div>
+                        <div class="category-card"><h3>Pot</h3><p>156 players</p><button class="btn btn-outline btn-sm">Reset</button></div>
+                        <div class="category-card"><h3>Nethpot</h3><p>98 players</p><button class="btn btn-outline btn-sm">Reset</button></div>
+                        <div class="category-card"><h3>SMP</h3><p>124 players</p><button class="btn btn-outline btn-sm">Reset</button></div>
+                        <div class="category-card"><h3>Sword</h3><p>87 players</p><button class="btn btn-outline btn-sm">Reset</button></div>
+                        <div class="category-card"><h3>Axe</h3><p>76 players</p><button class="btn btn-outline btn-sm">Reset</button></div>
+                        <div class="category-card"><h3>Mace</h3><p>45 players</p><button class="btn btn-outline btn-sm">Reset</button></div>
+                    </div>
+                </section>
+
+                <section id="settings" class="admin-section">
+                    <h1>Settings</h1>
+                    <div class="settings-group">
+                        <h2>General Settings</h2>
+                        <div class="setting-item"><label>Site Title</label><input type="text" value="MC Tiers" class="setting-input"></div>
+                        <div class="setting-item"><label>Current Season</label><select class="setting-select"><option>Season 5</option><option>Season 4</option></select></div>
+                        <div class="setting-item"><label>Maintenance Mode</label><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+                    </div>
+                    <div class="settings-group">
+                        <h2>Admin Credentials</h2>
+                        <div class="setting-item"><label>Admin Username</label><input type="text" value="admin" class="setting-input"></div>
+                        <div class="setting-item"><label>Secret Key</label><input type="password" value="mctiers2024" class="setting-input"></div>
+                    </div>
+                    <div class="settings-actions">
+                        <button class="btn btn-primary">Save Changes</button>
+                        <button class="btn btn-outline">Cancel</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="playerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Player</h2>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <form id="playerForm">
+                <div class="form-group"><label>Player Name</label><input type="text" id="playerName" placeholder="Enter player name" required></div>
+                <div class="form-group"><label>UUID</label><input type="text" id="playerUuid" placeholder="Enter player UUID"></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Tier</label><select id="playerTier" required><option value="S+">S+ Tier</option><option value="S">S Tier</option><option value="A">A Tier</option><option value="B">B Tier</option><option value="C">C Tier</option><option value="D">D Tier</option></select></div>
+                    <div class="form-group"><label>Points</label><input type="number" id="playerPoints" placeholder="0" required></div>
+                </div>
+                <div class="form-group"><label>Category</label><select id="playerCategory" required><option value="overall">Overall</option><option value="vanilla">Vanilla</option><option value="uhc">UHC</option><option value="pot">Pot</option><option value="nethpot">Nethpot</option><option value="smp">SMP</option><option value="sword">Sword</option><option value="axe">Axe</option><option value="mace">Mace</option></select></div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Player</button>
+                    <button type="button" class="btn btn-outline" id="cancelModal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
+
